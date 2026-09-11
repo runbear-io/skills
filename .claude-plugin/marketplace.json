@@ -36,6 +36,13 @@
       "skills": ["./skills/upload"]
     },
     {
+      "name": "searchd-aeo-audit",
+      "version": "1.0.0",
+      "description": "Measure answer-engine visibility and render evidence-first HTML reports",
+      "source": "./searchd-aeo-audit",
+      "skills": ["./skills/searchd-aeo-audit"]
+    },
+    {
       "name": "runbear",
       "version": "0.3.0",
       "description": "Deploy projects and transfer large files to hosted Runbear Agent SDK workspaces, connect agents to Slack, and manage event triggers and scheduled jobs",

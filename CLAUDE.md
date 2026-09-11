@@ -4,16 +4,20 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Runbear Skills is a Claude Code plugin collection that bridges Claude Agent with external interfaces (HTTP, Slack, Discord). Each plugin exposes Claude Code as a service through platform-specific servers using the `@anthropic-ai/claude-agent-sdk`.
+Runbear Skills is a Claude Code plugin collection for external interfaces,
+deployment, packaging, and evidence-first AEO audits.
 
 ## Architecture
 
-Four plugins, each self-contained with independent `package.json` and `node_modules`:
+Seven plugins, each self-contained under its own top-level directory:
 
 - **dispatch-http** — Express REST API server (port 3000). Skills: `dispatch` (server), `expose` (Cloudflare tunnel)
 - **dispatch-slack** — Slack bot via Socket Mode with streaming (port 3032). Skills: `dispatch` (bot server), `init` (OAuth setup + token rotation)
 - **dispatch-discord** — Discord bot with progressive message editing (port 3031). Skills: `dispatch` (bot server), `init` (bot setup)
 - **shipyard** — Build tooling. Skills: `bundle` (package skills for distribution, output to `.shipyard/build/`)
+- **skill-uploader** — Upload local skills to hosted Runbear Agent SDK agents.
+- **runbear** — Deploy projects, connect hosted agents, and manage workspace files.
+- **searchd-aeo-audit** — Measure answer-engine visibility and render evidence-first HTML reports.
 
 Plugin manifest: `.claude-plugin/marketplace.json`
 
@@ -47,13 +51,13 @@ CLI flags: `--port <number>`, `--cwd <path>`, `--session-id <id>` (resume prior 
 
 ## Skill Structure
 
-Each skill directory contains:
-- `SKILL.md` — Frontmatter metadata (description, argument-hint, allowed-tools) + execution instructions
-- `scripts/index.js` — Entry point
-- `package.json` — Dependencies with `"start": "node scripts/index.js"`
+Every skill directory contains a `SKILL.md` with frontmatter and execution
+instructions. Runtime-backed skills may also contain scripts and package
+metadata; portable skills can use deterministic Python scripts, schemas,
+references, tests, and static assets.
 
 ## Runtime
 
-- Node.js 22, CommonJS modules, pure JavaScript (no TypeScript, no build step, no bundler)
-- No test framework — manual testing via health endpoints and platform interactions
-- Environment config via `.env` files and CLI flags
+- Runtime-backed dispatch plugins use Node.js 22 and CommonJS.
+- Portable skills declare and validate their own runtime requirements.
+- Environment config belongs to the plugin that consumes it.

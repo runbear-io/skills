@@ -1,6 +1,6 @@
 # Runbear Skills
 
-Skills for exposing Claude Agent via HTTP, Slack, and Discord.
+Skills for exposing and deploying Claude Agent, plus evidence-first AEO audits.
 
 ## Table of Contents
 
@@ -10,6 +10,7 @@ Skills for exposing Claude Agent via HTTP, Slack, and Discord.
 - [dispatch-slack](#dispatch-slack)
 - [dispatch-discord](#dispatch-discord)
 - [skill-uploader](#skill-uploader)
+- [searchd-aeo-audit](#searchd-aeo-audit)
 - [runbear](#runbear)
 - [License](#license)
 
@@ -19,6 +20,7 @@ Skills for exposing Claude Agent via HTTP, Slack, and Discord.
 - **Interact with a Claude Code project running on a Mac Mini** — Access a headless Claude Code instance remotely via HTTP, Slack, or Discord
 - **Query a service that uses Claude Code as backend** — Expose Claude Code as a REST API for other services to consume
 - **Use Siri to command Claude Code** — Chain Siri Shortcuts with the HTTP API to control Claude Code by voice
+- **Measure answer-engine visibility** — Run neutral buyer-question research and render an evidence-first HTML audit
 
 ## Installation
 
@@ -28,6 +30,7 @@ Skills for exposing Claude Agent via HTTP, Slack, and Discord.
 /plugin install dispatch-slack@runbear-skills
 /plugin install dispatch-discord@runbear-skills
 /plugin install skill-uploader@runbear-skills
+/plugin install searchd-aeo-audit@runbear-skills
 /plugin install runbear@runbear-skills
 ```
 
@@ -121,6 +124,27 @@ skill folder, runs a safety preflight, and deploys each `SKILL.md` through the R
 
 The backend deploys **one skill per call**. If the folder contains multiple `SKILL.md`
 files, each is uploaded independently and reported per skill.
+
+## searchd-aeo-audit
+
+Measure how often a company is named in neutral answer-engine research, which
+competitors appear instead, and which public sources shape the answers.
+
+| Skill | Description |
+|-------|-------------|
+| `searchd-aeo-audit` | Build an evidence-first English or Korean HTML visibility report from a company domain |
+
+### Usage
+
+```text
+/searchd-aeo-audit:searchd-aeo-audit Audit example.com for US buyer questions
+```
+
+Install the portable Agent Skill directly for compatible clients:
+
+```bash
+npx skills add runbear-io/skills --skill searchd-aeo-audit
+```
 
 ## runbear
 
