@@ -1,5 +1,6 @@
 {
   "name": "runbear-skills",
+  "description": "Claude Agent skills for interfaces, deployment, and evidence-first AEO audits",
   "owner": {
     "name": "Runbear",
     "email": "contact@runbear.io"
