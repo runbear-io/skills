@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from typing import TypeVar
+from urllib.parse import urlsplit
 
 from audit_types import AuditInputError, JsonObject, JsonValue, StringEnum
 
@@ -48,6 +49,29 @@ def optional_string(mapping: JsonObject, key: str, path: str) -> str:
             return text
         case _:
             raise AuditInputError(path=f"{path}.{key}", detail="expected a string")
+
+
+def web_url(mapping: JsonObject, key: str, path: str) -> str:
+    value = string(mapping, key, path)
+    try:
+        parsed = urlsplit(value)
+        _ = parsed.port
+    except ValueError as error:
+        raise AuditInputError(
+            path=f"{path}.{key}",
+            detail="expected an http or https URL with a host",
+        ) from error
+
+    is_http = parsed.scheme in {"http", "https"}
+    has_host = parsed.hostname is not None
+    has_credentials = parsed.username is not None or parsed.password is not None
+    has_whitespace = any(character.isspace() for character in value)
+    if not is_http or not has_host or has_credentials or has_whitespace:
+        raise AuditInputError(
+            path=f"{path}.{key}",
+            detail="expected an http or https URL with a host",
+        )
+    return value
 
 
 def positive_integer(mapping: JsonObject, key: str, path: str) -> int:

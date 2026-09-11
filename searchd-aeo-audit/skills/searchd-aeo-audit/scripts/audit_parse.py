@@ -13,6 +13,7 @@ from audit_fields import (
     required,
     string,
     string_tuple,
+    web_url,
 )
 from audit_types import (
     SCHEMA_VERSION,
@@ -75,7 +76,7 @@ def _parse_citations(mapping: JsonObject, path: str) -> tuple[Citation, ...]:
         citation = as_object(raw_citation, citation_path)
         citations.append(
             Citation(
-                url=string(citation, "url", citation_path),
+                url=web_url(citation, "url", citation_path),
                 title=string(citation, "title", citation_path),
                 relationship=enum_value(
                     Relationship,

@@ -222,4 +222,3 @@ delivering it.
 - `report.html` opens without external CSS, JavaScript, fonts, or images.
 - The user receives the report path and a concise summary of the strongest
   findings.
-

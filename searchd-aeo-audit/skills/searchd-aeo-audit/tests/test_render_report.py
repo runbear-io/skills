@@ -221,6 +221,41 @@ def test_renderer_rejects_run_with_unknown_question(
   assert not output_path.exists()
 
 
+@pytest.mark.parametrize(
+  "unsafe_url",
+  [
+    "javascript:alert(document.domain)",
+    "data:text/html,<script>alert(1)</script>",
+    "file:///etc/passwd",
+    "https:///missing-host",
+  ],
+)
+def test_renderer_rejects_unsafe_citation_url(
+  tmp_path: Path,
+  audit_payload: dict[str, object],
+  unsafe_url: str,
+) -> None:
+  # Given
+  runs = audit_payload["runs"]
+  assert isinstance(runs, list)
+  first_run = runs[0]
+  assert isinstance(first_run, dict)
+  citations = first_run["citations"]
+  assert isinstance(citations, list)
+  first_citation = citations[0]
+  assert isinstance(first_citation, dict)
+  first_citation["url"] = unsafe_url
+
+  # When
+  result, output_path = run_renderer(tmp_path, audit_payload)
+
+  # Then
+  assert result.returncode == 2
+  assert "$.runs[0].citations[0].url" in result.stderr
+  assert "http or https URL with a host" in result.stderr
+  assert not output_path.exists()
+
+
 def test_renderer_localizes_report_chrome_without_translating_evidence(
   tmp_path: Path,
   audit_payload: dict[str, object],

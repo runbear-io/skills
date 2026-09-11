@@ -127,4 +127,3 @@ Strategy: borders-only.
 ### Accepted Debt
 
 None.
-

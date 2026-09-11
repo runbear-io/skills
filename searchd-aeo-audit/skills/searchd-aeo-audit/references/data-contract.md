@@ -46,8 +46,8 @@ pie chart or call them market share.
 
 ## Evidence rules
 
-- Preserve exact source URLs.
+- Preserve exact source URLs after validating that each uses `http` or `https`
+  and includes a host.
 - Excerpts should be short enough to review but must not alter their meaning.
 - Analyst notes are commentary and must not be presented as source text.
 - Every insight references at least one run ID in `evidence_ids`.
-

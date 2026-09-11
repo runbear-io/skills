@@ -26,7 +26,7 @@ def _source_list(run: Run, locale: ReportLocale) -> str:
 <li>
   {escape(citation.title)}
   <a class="source-url" href="{escape(citation.url)}"
-     target="_blank" rel="noreferrer">{escape(citation.url)}</a>
+     target="_blank" rel="noopener noreferrer">{escape(citation.url)}</a>
 </li>
 """
         for citation in run.citations

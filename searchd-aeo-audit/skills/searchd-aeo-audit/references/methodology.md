@@ -40,4 +40,3 @@ behavior change.
 Treat one run per question as directional discovery. Use repeated runs with a
 fixed question panel before claiming a trend or a small difference between
 competitors.
-
