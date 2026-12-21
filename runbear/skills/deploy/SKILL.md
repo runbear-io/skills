@@ -106,7 +106,7 @@ filters `.runbear/` automatically — it never lands in the agent workspace).
 ```jsonc
 {
   "version": 1,
-  "agentId": "943276d9-a4a6-4d49-8df4-6e0fb05b2ab7",
+  "agentId": "<agentId>",
   "agentName": "Support Bot",
   "mcps": [
     // catalog match → attach_app
